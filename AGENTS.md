@@ -29,6 +29,11 @@ Plane für die spätere Umsetzung **pro Trade rund 1 % des jeweils aktuellen Net
 - Übernimm die CSV-Einstiege und aktiviere `CSV Exit Times`. Setze je Seite 1,50 USD Gebühr pro Kontrakt und 0,10 Preispunkte Slippage pro Paket an. Bei einem Call kosten Ein- und Ausstieg zusammen 23 USD. Ziehe bereits enthaltene Kosten im Nettoergebnis kein zweites Mal ab.
 - Lies nach dem Speichern Einstellungen, Tag und Zeitraum zurück. Gleiche Ein- und Ausstiege, Kosten und Nettoergebnis mit den Sollwerten ab und dokumentiere Abweichungen.
 
+## Strategiebericht und Optimierung
+- Der Hauptchat beauftragt für jeden neuen oder geänderten, geprüften Backtest einen direkten Subagenten mit `$strategie-report`. Erstelle den einheitlichen lokalen Bericht unter `strategy/<slug>/report.md` nach [diesem Ablauf](docs/robustheit.md#strategiebericht). Der erste Bericht bildet die Referenz.
+- Sichere vor jeder Optimierung den bisherigen Bericht, `fenster.csv`, Datenstand, Einstellungen und Simulationscode separat. Vergleiche bei gleichen Fenstern, gleichem Startkapital, gleichen Kosten, gleicher Simulationsmethode und identischer Datenbasis. Dokumentiere die geänderten Strategieregeln.
+- Eine Version ist nur besser, wenn der standardisierte Bericht insgesamt besser ausfällt. Vergleiche je Laufzeit Median-MAR, Breite der Stärke, schwache Fenster und Drawdown sowie die Gewinnkonzentration über Einzeljahre. Benenne Verschlechterungen ausdrücklich. Gesamt-MAR allein genügt nie. Bei gemischtem oder unvollständigem Befund bleibt das Urteil offen und die bisherige Referenz erhalten.
+
 ## Robustheit
 - Prüfe jeden neuen Backtest über den Gesamtzeitraum, in Teilzeiträumen und mit verschobenen Startdaten. Bisher untersucht wurde nur SPY-365DTE (Archivkennung E02).
 - Ein Gesamt-MAR über 1 in zehn Jahren allein bestätigt keine Strategie. Prüfe vor der Auswahl, ob die Stärke über verschiedene Startdaten und Laufzeiten anhält oder nur im gewählten Zeitraum auftritt.

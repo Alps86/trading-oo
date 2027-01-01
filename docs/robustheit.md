@@ -37,6 +37,23 @@ start,ende,jahre,januar,erster_tag,letzter_tag,cagr_pct,dd_pct,mar,offen,blockie
 - CAGR = (Endwert / Startkapital)^(1 / Jahre) − 1. DD ist der maximale relative Rückgang des Tages-NLV vom bisherigen Hoch einschließlich Startkapital. Beide als Prozentwerte, DD positiv oder null. MAR = CAGR / DD, bei DD null Feld leer lassen. Kennzahlen aus ungerundeten Daten bilden und auf zwölf Nachkommastellen ausgeben.
 - Geprüft werden Raster, Datumsbezug, Anzahlen und Kennzahlenkonsistenz. Vollständig entfernte Randmonate, einzelne fehlende Handelstage und fremde Modellregeln sind aus der Tabelle allein nicht überprüfbar.
 
+## Strategiebericht
+
+Erzeuge den Entwurf aus den geprüften Fenstern in einem eigenen privaten Laufordner. Die Beispiele zeigen den Erstbericht und einen späteren Vergleich in getrennten Ordnern. Verwende für jeden Kandidaten einen neuen Ordner.
+
+```bash
+umask 077
+python3 -B report/strategiebericht.py --csv data/analysen/LAUF/fenster.csv --name NAME \
+  --output data/analysen/LAUF/report.md
+python3 -B report/strategiebericht.py --csv data/analysen/NEU/fenster.csv --name NAME \
+  --output data/analysen/NEU/report.md \
+  --referenz data/analysen/BASIS/fenster.csv --referenz-name VORVERSION
+```
+
+Sichere vor Änderungen Bericht und Fenstertabelle als Dateien zusammen mit Einstellungen, Datenstand, Code und Prüfsummen. Prüfe Startkapital, Kosten, Simulation und Datenbasis separat auf Gleichheit. Vergleiche identische Fenster je Laufzeit anhand von Median-MAR, Anteilen über 1 und 2, Verlusten, schwachen Fenstern, Drawdowns und Startabhängigkeit. Prüfe zusätzlich die Gewinnkonzentration über Einzeljahre und dokumentiere Rückschritte. Nur ein insgesamt besserer Bericht rechtfertigt den Wechsel. Bei Gleichstand, Rückschritt, gemischtem oder unvollständigem Befund bleibt die Referenz erhalten und der Kandidat im privaten Ordner.
+
+Übernimm geprüfte Entwürfe nach `strategy/<slug>/report.md` ausschließlich mit dem Helfer von `$strategie-report`. Gib beim Wechsel dieselben Vergleichsargumente und mit `--vorher` die geprüfte SHA-256 des bisherigen Berichts an. Bei Abweichung abbrechen und den Stand erneut prüfen. Der Archivlauf für SPY-365DTE verwaltet seinen Bericht und Link automatisch. Schreibe nie direkt auf diesen Link.
+
 ## Vergleich lesen
 
 Januarstarts bilden ganze Kalenderjahre nach Monatsraster ab. Das Monatsraster enthält Januar. Für zehn Jahre ab Januar ergeben sich **55 und 550 Fenster**. Nie addieren. Die überlappenden Fenster sind abhängig. Häufigkeiten beschreiben nur den historischen Zeitraum. Längere Fenster bleiben in der Eingabedatei, kürzere Datenreihen zeigen nicht verfügbare Laufzeiten mit N = 0.

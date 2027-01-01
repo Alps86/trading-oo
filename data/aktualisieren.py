@@ -24,7 +24,8 @@ else:
 BASIS = Path(__file__).resolve().parent
 REPORT = BASIS.parent / "report"
 SKRIPTE = {"quellen": BASIS, "indikatoren": BASIS, "paare": BASIS.parent / "strategy/spy-365dte",
-           "auswertung": REPORT, "robustheit": REPORT, "fensterbericht": REPORT}
+           "auswertung": REPORT, "robustheit": REPORT, "fensterbericht": REPORT,
+           "strategiebericht": REPORT}
 START = "2007-01-01"
 ARCHIV_ENDE = "2026-12-31"
 ARCHIV = Path("bestand/archiv/ZehnJahre/SPXSwing")
@@ -294,6 +295,11 @@ def archivbericht(daten, ausgabe, bis):
         if not (ziel / name).stat().st_size:
             raise ValueError(f"{name} ist leer")
     aufruf("fensterbericht", "--csv", ziel / "fenster.csv", "--bericht", kopie)
+    markdown = ziel / "report.md"
+    aufruf("strategiebericht", "--csv", ziel / "fenster.csv", "--name", "SPY-365DTE",
+           "--output", markdown)
+    if markdown.is_symlink() or not markdown.is_file() or not markdown.read_bytes().strip():
+        raise ValueError("report.md fehlt oder ist leer")
 
 
 def erstellen(args, stand):
@@ -348,12 +354,15 @@ def erstellen(args, stand):
 
 def berichtslinks(stand):
     """Nur verwaltete relative Links ändern, unbekannte Pfade nie überschreiben."""
-    if REPORT.is_symlink() or not REPORT.is_dir():
-        raise ValueError(f"Ungültiger Berichtsordner {REPORT}")
+    strategie = BASIS.parent / "strategy/spy-365dte"
+    for ordner in (REPORT, strategie.parent, strategie):
+        if ordner.is_symlink() or not ordner.is_dir():
+            raise ValueError(f"Ungültiger Berichtsordner {ordner}")
+    pfade = {REPORT / name: datei for name, datei in REPORT_LINKS.items()}
+    pfade[strategie / "report.md"] = "zeitfenster/report.md"
     links = {}
-    for name, datei in REPORT_LINKS.items():
-        link = REPORT / name
-        ziel = Path("../data/aktuell") / datei
+    for link, datei in pfade.items():
+        ziel = Path(os.path.relpath(BASIS / "aktuell" / datei, link.parent))
         benoetigt = (stand / "aktuell" / datei).exists()
         if link.is_symlink() and link.readlink() == ziel:
             if not benoetigt:

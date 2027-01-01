@@ -6,6 +6,7 @@
 !/report/*.py
 /report/*/
 /strategy/**/csv
+/strategy/*/report.md
 
 # Lokale Daten und historische Arbeitsstände einschließlich enthaltener Skripte
 .stand

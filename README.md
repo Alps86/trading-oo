@@ -30,6 +30,7 @@ python3 -m unittest discover -s tests
 | --- | --- |
 | `data/spx.sqlite` | Handelstage und Signale in den Tabellen `tage` und `signale` |
 | `strategy/spy-365dte/csv/spy-365dte.csv` | Solltermine für OO |
+| `strategy/spy-365dte/report.md` | Lokaler [Strategiebericht](docs/robustheit.md#strategiebericht) bei erfolgreicher E02-Archivauswertung |
 | `report/aktuell.html` und `report/backtests.csv` | Aktuelle Übersicht und lokale SPX-Einzeltests |
 | `report/spx.html` und `report/zeitfenster/` | Historischer Bericht und Zeitfenster bei vorhandenem Archiv und Stichtag ab 31.12.2026 |
 

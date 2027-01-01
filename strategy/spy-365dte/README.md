@@ -30,6 +30,10 @@ Die CSV enthält nur Termine. Für die Wiederholung der historischen Konfigurati
 
 Der historische Lauf enthielt einen Kontrakt pro Trade. Die Kapitalvorgabe begrenzt den Verlust eines Calls nicht auf 1 % des Kontos. Das Skript berechnet ausschließlich Solltermine und hat keine Verbindung zu OO oder einem Broker.
 
+## Strategiebericht
+
+Mit privatem Archiv und Stichtag ab 31.12.2026 erzeugt `data/aktualisieren.py` aus den E02-Fenstern den [Strategiebericht](../../docs/robustheit.md#strategiebericht). Der lokale Link `strategy/spy-365dte/report.md` zeigt auf `data/aktuell/zeitfenster/report.md`. Ohne Zeitfenster entfällt der Link. Ein eigener Datenordner liefert nur `ORDNER/aktuell/zeitfenster/report.md`. Der CSV-Export ändert den Bericht nicht.
+
 ## Nachweis und Wiederholung
 
 Maßgeblich für diese Strategie ist der SQLite-Export. Die 107 Tagesfelder enthalten Fließkommazahlen mit bis zu acht Nachkommastellen. Der historische Vergleich in `paare.py` berechnet direkt aus den Rohdaten mit voller Rechengenauigkeit. Künftige Signale unmittelbar an einer Schwelle können sich dadurch unterscheiden. Bis 30.12.2026 stimmen alle 127 Paare des Referenzfensters bytegenau mit `Freitagsvergleich/E02Plan/E02.csv` überein.
