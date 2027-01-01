@@ -31,8 +31,11 @@ Plane für die spätere Umsetzung **pro Trade rund 1 % des jeweils aktuellen Net
 
 ## Robustheit
 - Prüfe jeden neuen Backtest über den Gesamtzeitraum, in Teilzeiträumen und mit verschobenen Startdaten. Bisher untersucht wurde nur SPY-365DTE (Archivkennung E02).
-- Starte jedes Fenster ohne Altpositionen. Nutze nur damals verfügbare Informationen und berücksichtige bei neuen Einstiegen das Kapital offener Positionen.
-- Berechne die tägliche Netto-Equity einschließlich offener Positionen und aller Kosten. Simuliere abweichende Strategietypen regelgetreu neu. Eine lineare Rekonstruktion reicht dafür nicht aus.
+- Ein Gesamt-MAR über 1 in zehn Jahren allein bestätigt keine Strategie. Prüfe vor der Auswahl, ob die Stärke über verschiedene Startdaten und Laufzeiten anhält oder nur im gewählten Zeitraum auftritt.
+- Prüfe bei zehn Kalenderjahren jedes Einzeljahr und alle zusammenhängenden Fenster von 2 bis 10 Jahren (Jahr 1+2, 2+3 usw.). Das ergibt 55 Kalenderfenster. Starte zusätzlich monatsweise für jede volle Laufzeit von 1 bis 10 Jahren. Bei 120 Monaten ab Januar sind es insgesamt 550 Fenster einschließlich der 55 Kalenderfenster mit Januarstart.
+- Starte jedes Fenster ohne Altpositionen. Berechne Signale mit dem nötigen Vorlauf nur aus damals verfügbaren Daten. Erzeuge Einstiege neu und berücksichtige dabei das Kapital offener Positionen. Das Filtern der Trades des Gesamtlaufs reicht nicht aus.
+- Berechne die tägliche Netto-Equity (NLV) einschließlich aller Kosten und offener Positionen, auch am Fensterende. Simuliere abweichende Strategietypen regelgetreu neu. Eine lineare Rekonstruktion reicht dafür nicht aus.
 - Nutze für geeignete OO-Exporte gemäß [Robustheitsprüfung](docs/robustheit.md) `python3 report/robustheit.py --quelle ORDNER_MIT_OO_EXPORT --output NEUER_ORDNER`.
 - Berichte je Fensterlänge MAR-Median, MAR-Minimum mit Start- und Enddatum sowie die Anteile mit Nettoverlust, MAR > 1 und MAR > 2. Sortiere nach MAR absteigend und zeige CAGR vor Drawdown (DD).
 - Zähle überlappende Daten in der Gesamtbilanz nur einmal. Überlappende Fenster sind keine unabhängige Validierung. Kennzeichne fehlende Daten und daraus entstehende Prüflücken.
+- Ein einzelnes Jahr oder Fenster mit MAR unter 1 ist zulässig. Es gilt kein Mindest-MAR je Fenster. Zeige Verlust- und Schwächephasen, ihre Häufigkeit und Tiefe sowie die Abhängigkeit von Startdatum und einzelnen Spitzenjahren. Zeigt sich die Stärke nur punktuell, gilt die Strategie nicht als robust.
