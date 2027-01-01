@@ -2,9 +2,9 @@
 
 ## Verbindliche Arbeitsteilung
 
-Der Hauptchat ist ausschließlich Orchestrator. Er koordiniert, delegiert und berichtet. Nur direkte Subagenten führen Arbeiten aus, einschließlich Recherche, Dateiänderungen, Umsetzung, Tests, Abnahme, Integration, Browser und Option Omega (OO). Subagenten delegieren nicht weiter.
+Der Hauptchat (Main-Agent) koordiniert, delegiert und berichtet. **Nur der Hauptchat nutzt Browser Use.** Er führt alle Browseraktionen selbst aus, einschließlich der Bedienung von Option Omega (OO), des CSV-Uploads, des Teststarts und der Kontrolle im Browser.
 
-Der Hauptchat beauftragt für jede sinnvoll abgegrenzte Aufgabe einen frischen Subagenten und bündelt kleine zusammengehörige Änderungen in einem Auftrag. Kontext und Übergaben bleiben knapp. Fehlt der Agentenzugang, hält der Hauptchat den Stand im Chat fest und meldet die Lücke. Er übernimmt die Arbeit nicht selbst.
+Alle Arbeiten außerhalb des Browsers wie Recherche, Dateiänderungen, Umsetzung, lokale Tests, Abnahme und Integration führen ausschließlich direkte Subagenten aus. Sie delegieren nicht weiter. Der Hauptchat beauftragt dafür je sinnvoll abgegrenzter Aufgabe einen frischen Subagenten und bündelt kleine zusammengehörige Änderungen in einem Auftrag. Kontext und Übergaben bleiben knapp. Fehlt der Agentenzugang, hält der Hauptchat den Stand im Chat fest und meldet die Lücke. Er übernimmt die Aufgaben der Subagenten nicht selbst.
 
 ## Strategieentwicklung
 
@@ -25,7 +25,7 @@ Plane für die spätere Umsetzung **pro Trade rund 1 % des jeweils aktuellen Net
 
 ## Option Omega
 - Nutze für Browser Use den Skill `$option-omega-csv`. Starte nur beauftragte private Einzeltests, keine 0DTE. Vermeide unbeabsichtigte Doppelläufe.
-- Nur ein Agent schreibt gleichzeitig in OO. Wähle `Create New Backtest` und im Dropdown `Tags (optional)` den Eintrag `Codex`. Nichts überschreiben, teilen oder handeln.
+- Nur der Hauptchat schreibt in OO. Führe Schreibvorgänge nacheinander aus. Wähle `Create New Backtest` und im Dropdown `Tags (optional)` den Eintrag `Codex`. Nichts überschreiben, teilen oder handeln.
 - Übernimm die CSV-Einstiege und aktiviere `CSV Exit Times`. Setze je Seite 1,50 USD Gebühr pro Kontrakt und 0,10 Preispunkte Slippage pro Paket an. Bei einem Call kosten Ein- und Ausstieg zusammen 23 USD. Ziehe bereits enthaltene Kosten im Nettoergebnis kein zweites Mal ab.
 - Lies nach dem Speichern Einstellungen, Tag und Zeitraum zurück. Gleiche Ein- und Ausstiege, Kosten und Nettoergebnis mit den Sollwerten ab und dokumentiere Abweichungen.
 
